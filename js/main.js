@@ -56,10 +56,15 @@
   });
 
   // Until the old Carrd images are copied into assets/, load them from the Carrd site.
-  document.querySelectorAll("img").forEach(img => img.addEventListener("error", () => {
+  // (also covers images that already failed before this script ran, e.g. the portrait on phones)
+  const toCarrd = img => {
     const p = img.getAttribute("src");
     if (p && p.startsWith("assets/")) img.src = "https://manhfilms.carrd.co/" + p;
-  }, { once: true }));
+  };
+  document.querySelectorAll("img").forEach(img => {
+    if (img.complete && img.naturalWidth === 0) toCarrd(img);
+    else img.addEventListener("error", () => toCarrd(img), { once: true });
+  });
 
   // ---- contact ----
   const ICON = {
