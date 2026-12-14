@@ -63,7 +63,7 @@
 
   // ---- warp background: white streaks flying out from the centre ----
   const cv = document.getElementById("warp"), ctx = cv.getContext("2d");
-  const N = 90;
+  const N = 60;
   let W = 0, H = 0, R = 0, dpr = 1;
   const size = () => {
     dpr = Math.min(devicePixelRatio || 1, 2);

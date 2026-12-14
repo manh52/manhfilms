@@ -5,8 +5,8 @@
 window.SECTIONS = [
   {
     title: "Showcase", layout: "two", videos: [
-      { title: "Pre-wedding | Switzerland", type: "yt", id: "rL3EXlisszk" },
-      { title: "Commercial review", type: "yt", id: "lY62NZUMIjY" },
+      { title: "Pre-wedding | Switzerland", type: "yt", id: "rL3EXlisszk", thumb: "assets/videos/video38_thumbnail.jpg" },
+      { title: "Commercial review", type: "yt", id: "lY62NZUMIjY", thumb: "assets/videos/video37_thumbnail.jpg" },
       { title: "Creative YouTube content", type: "yt", id: "MNG8SO95Y4g" },
       { title: "Personal project | Instagram", type: "drive", id: "1zssolVYhyQp4D8GPUgR8I-N5GwMvu9fz", thumb: "assets/videos/video01_thumbnail.jpg" }
     ]
@@ -21,10 +21,10 @@ window.SECTIONS = [
   },
   {
     title: "Wedding film", layout: "two", videos: [
-      { title: "Pre-wedding | Switzerland", type: "yt", id: "rL3EXlisszk" },
-      { title: "Pre-wedding | Lake Como", type: "yt", id: "xMfEhZIr9hY" },
-      { title: "Wedding | Berlin", type: "yt", id: "uPcRsBFfoNg" },
-      { title: "Wedding | Praha", type: "yt", id: "hmNVZBi4yrw" }
+      { title: "Pre-wedding | Switzerland", type: "yt", id: "rL3EXlisszk", thumb: "assets/videos/video13_thumbnail.jpg" },
+      { title: "Pre-wedding | Lake Como", type: "yt", id: "xMfEhZIr9hY", thumb: "assets/videos/video30_thumbnail.jpg" },
+      { title: "Wedding | Berlin", type: "yt", id: "uPcRsBFfoNg", thumb: "assets/videos/video14_thumbnail.jpg" },
+      { title: "Wedding | Praha", type: "yt", id: "hmNVZBi4yrw", thumb: "assets/videos/video31_thumbnail.jpg" }
     ]
   },
   {
