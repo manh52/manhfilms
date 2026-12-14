@@ -43,7 +43,7 @@ window.SECTIONS = [
     title: "Personal projects | Instagram", layout: "two", videos: [
       { title: "A day in Melbourne", type: "mp4", src: "assets/media/melbourne.mp4", thumb: "assets/media/melbourne-cover.jpg" },
       { title: "Reading", type: "mp4", src: "assets/media/reading.mp4", thumb: "assets/videos/video33_thumbnail.jpg" },
-      { title: "Breathe", type: "drive", id: "1zssolVYhyQp4D8GPUgR8I-N5GwMvu9fz", thumb: "assets/videos/video01_thumbnail.jpg" },
+      { title: "Breathe", type: "mp4", src: "assets/media/breathe.mp4", thumb: "assets/videos/video01_thumbnail.jpg" },
       { title: "Lauterbrunnen", type: "mp4", src: "assets/media/lauterbrunnen.mp4?v=2", thumb: "assets/videos/video15_thumbnail.jpg" }
     ]
   }
