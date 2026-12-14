@@ -1,5 +1,5 @@
 // All portfolio content lives here. Sections appear on the page in this order.
-// Each video: title, type ("yt" = YouTube id, "drive" = Google Drive file id), id, optional thumb.
+// Each video: title, type ("mp4" = file in assets/media, "yt" = YouTube id, "drive" = Google Drive file id), src or id, optional thumb.
 // YouTube videos use YouTube's own thumbnail when thumb is left out.
 // layout: "two" = 2 columns of wide videos, "four" = 4 columns of vertical videos.
 window.SECTIONS = [
@@ -8,7 +8,7 @@ window.SECTIONS = [
       { title: "Pre-wedding | Switzerland", type: "yt", id: "rL3EXlisszk", thumb: "assets/videos/video38_thumbnail.jpg" },
       { title: "Commercial review", type: "yt", id: "lY62NZUMIjY", thumb: "assets/videos/video37_thumbnail.jpg" },
       { title: "Creative YouTube content", type: "yt", id: "MNG8SO95Y4g" },
-      { title: "Personal project | Instagram", type: "drive", id: "1zssolVYhyQp4D8GPUgR8I-N5GwMvu9fz", thumb: "assets/videos/video01_thumbnail.jpg" }
+      { title: "A day in Melbourne", type: "mp4", src: "assets/media/melbourne.mp4", thumb: "assets/media/melbourne-cover.jpg" }
     ]
   },
   {
@@ -29,18 +29,22 @@ window.SECTIONS = [
   },
   {
     title: "Shorts", layout: "four", videos: [
-      { title: "Sushi 1", type: "drive", id: "1V5LWim1BGNhB2RaQj0Kk2iAR3zh0l82g", thumb: "assets/videos/video20_thumbnail.jpg" },
-      { title: "Portrait video 1", type: "drive", id: "1h9TefqbEBKyI5Ma1g30uqzFaN_PaS2t_", thumb: "assets/videos/video06_thumbnail.jpg" },
-      { title: "Sleeping lamp", type: "drive", id: "1VhRB5tfjXJ_SfjicE4GoguzhQk7ir41i", thumb: "assets/videos/video19_thumbnail.jpg" },
-      { title: "Sushi process", type: "drive", id: "1uE8x9k6x6cyFMFnkOsSRHKc8-vgDgr0-", thumb: "assets/videos/video17_thumbnail.jpg" },
-      { title: "Bar", type: "drive", id: "1Qv3xybfz7hV_uzx2Xp_yWmjmxEUR1mwR", thumb: "assets/videos/video22_thumbnail.jpg" },
-      { title: "Portrait video 2", type: "drive", id: "1GL7ZkRmfh3Er1Tk5gJ5puyNNwMM8icoh", thumb: "assets/videos/video18_thumbnail.jpg" },
-      { title: "Kitchen", type: "drive", id: "1nxgTYdo4MvTKFy3Lb6w2fkfBxthloBnd", thumb: "assets/videos/video23_thumbnail.jpg" },
-      { title: "Sushi 2", type: "drive", id: "14udwxC8pzjaX1WOnGH_Tf8U9UOkXo8Sh", thumb: "assets/videos/video21_thumbnail.jpg" }
+      { title: "Sushi 1", type: "mp4", src: "assets/media/sushi-1.mp4", thumb: "assets/media/sushi-1.jpg" },
+      { title: "My Hà 1", type: "mp4", src: "assets/media/my-ha-1.mp4", thumb: "assets/media/my-ha-1.jpg" },
+      { title: "Sleeping lamp", type: "mp4", src: "assets/media/sleeping-lamp.mp4", thumb: "assets/media/sleeping-lamp.jpg" },
+      { title: "Sushi steps", type: "mp4", src: "assets/media/sushi-steps.mp4", thumb: "assets/media/sushi-steps.jpg" },
+      { title: "Bar", type: "mp4", src: "assets/media/bar.mp4", thumb: "assets/media/bar.jpg" },
+      { title: "My Hà 2", type: "mp4", src: "assets/media/my-ha-2.mp4", thumb: "assets/media/my-ha-2.jpg" },
+      { title: "Kitchen 1", type: "mp4", src: "assets/media/kitchen-1.mp4", thumb: "assets/media/kitchen-1.jpg" },
+      { title: "Kitchen 2", type: "mp4", src: "assets/media/kitchen-2.mp4", thumb: "assets/media/kitchen-2.jpg" },
+      { title: "Sushi 2", type: "mp4", src: "assets/media/sushi-2.mp4", thumb: "assets/media/sushi-2.jpg" }
     ]
   },
   {
     title: "Personal projects | Instagram", layout: "two", videos: [
+      { title: "A day in Melbourne", type: "mp4", src: "assets/media/melbourne.mp4", thumb: "assets/media/melbourne-cover.jpg" },
+      { title: "Reading", type: "mp4", src: "assets/media/reading.mp4", thumb: "assets/media/reading.jpg" },
+      { title: "Hangout", type: "mp4", src: "assets/media/hangout.mp4", thumb: "assets/media/hangout.jpg" },
       { title: "Breathe", type: "drive", id: "1zssolVYhyQp4D8GPUgR8I-N5GwMvu9fz", thumb: "assets/videos/video01_thumbnail.jpg" },
       { title: "Lauterbrunnen", type: "drive", id: "1fX5a16tEKMf3S-q8EZn7P-QyB_koJWCU", thumb: "assets/videos/video15_thumbnail.jpg" },
       { title: "Why not start filming", type: "drive", id: "1H011SEV6NoyJtQvouiZlfY-xrZ5lGnWA", thumb: "assets/videos/video33_thumbnail.jpg" }

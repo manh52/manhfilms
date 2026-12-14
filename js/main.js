@@ -5,6 +5,10 @@
   const embed = v => v.type === "yt"
     ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
     : `https://drive.google.com/file/d/${v.id}/preview`;
+  // MP4s play in the browser's own clean player; YouTube/Drive use their embeds.
+  const playerHTML = v => v.type === "mp4"
+    ? `<video src="${esc(v.src)}" poster="${esc(thumb(v))}" controls autoplay playsinline preload="auto" title="${esc(v.title)}"></video>`
+    : `<iframe src="${esc(embed(v))}" title="${esc(v.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- sections ----
@@ -28,7 +32,7 @@
     const v = S[f.dataset.s].videos[f.dataset.v];
     f.closest(".item").classList.add("playing");
     f.removeAttribute("role"); f.removeAttribute("tabindex");
-    f.innerHTML = `<iframe src="${esc(embed(v))}" title="${esc(v.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    f.innerHTML = playerHTML(v);
   };
   // Vertical shorts open in a large lightbox; wide videos play in place.
   const modal = document.getElementById("modal"), player = document.getElementById("player");
@@ -36,7 +40,7 @@
   const openBox = f => {
     const v = S[f.dataset.s].videos[f.dataset.v];
     opener = f;
-    player.innerHTML = `<iframe src="${esc(embed(v))}" title="${esc(v.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    player.innerHTML = playerHTML(v);
     modal.hidden = false; document.body.style.overflow = "hidden";
     document.getElementById("close").focus();
   };
