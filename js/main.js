@@ -63,7 +63,7 @@
 
   // ---- warp background: white streaks flying out from the centre ----
   const cv = document.getElementById("warp"), ctx = cv.getContext("2d");
-  const N = 60;
+  const N = 36;
   let W = 0, H = 0, R = 0, dpr = 1;
   const size = () => {
     dpr = Math.min(devicePixelRatio || 1, 2);
@@ -86,12 +86,12 @@
     ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.lineCap = "round";
     const cx = W / 2, cy = H / 2;
     for (const s of stars) {
-      const v = (s.d + R * 0.06) * 1.6 * s.k;      // accelerates as it moves out
+      const v = (s.d + R * 0.06) * 0.75 * s.k;     // accelerates as it moves out (lower = slower)
       s.d += v * dt;
       if (s.d > R * 1.05) spawn(s, false);
-      const len = Math.min(v * 0.06, 40);
+      const len = Math.min(v * 0.1, 45);
       const c = Math.cos(s.a), n = Math.sin(s.a);
-      ctx.globalAlpha = Math.min(1, s.d / (R * 0.35));
+      ctx.globalAlpha = Math.max(0, Math.min(1, (s.d - R * 0.2) / (R * 0.25)));  // invisible near the centre, like Carrd
       ctx.beginPath();
       ctx.moveTo(cx + c * s.d, cy + n * s.d);
       ctx.lineTo(cx + c * (s.d + len), cy + n * (s.d + len));

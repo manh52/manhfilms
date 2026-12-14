@@ -22,6 +22,7 @@ h1{font-size:clamp(38px,6vw,58px);font-weight:700;letter-spacing:.01em;line-heig
 
 /* sections */
 .sec{padding-top:clamp(90px,14vw,140px)}
+.sec:first-child{padding-top:clamp(70px,9vw,100px)}
 h2{font-size:clamp(36px,6.2vw,63px);font-weight:600;line-height:.9;text-transform:uppercase;margin:0 0 clamp(50px,8vw,90px)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,7vw,80px) clamp(20px,5vw,52px)}
 .grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
@@ -32,9 +33,10 @@ h2{font-size:clamp(36px,6.2vw,63px);font-weight:600;line-height:.9;text-transfor
 .item .frame:hover img{transform:scale(1.04);filter:brightness(.8)}
 .item .frame::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;
   background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/44% no-repeat;
-  border:2px solid #fff;transition:opacity .25s,transform .25s}
+  border:2px solid #fff;transition:opacity .25s,transform .25s;pointer-events:none}
 .item .frame:hover::after{transform:scale(1.08)}
-.item.playing .frame::after{opacity:0}
+.item.playing .frame::after{display:none}
+.item.playing .frame{cursor:auto}
 .item iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .cap{font-size:clamp(14px,1.6vw,17px);letter-spacing:.25em;text-transform:uppercase;margin:clamp(28px,4vw,52px) 0 0;padding-left:.25em}
 .four .cap{display:none}
