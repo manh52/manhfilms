@@ -29,12 +29,12 @@ window.SECTIONS = [
   },
   {
     title: "Shorts", layout: "four", videos: [
-      { title: "Sushi 1", type: "mp4", src: "assets/media/sushi-1.mp4", thumb: "assets/media/sushi-1-cover.jpg" },
+      { title: "Sushi 1", type: "mp4", src: "assets/media/sushi-1.mp4", thumb: "assets/media/sushi-1-cover.jpg?v=2" },
       { title: "Sleeping lamp", type: "mp4", src: "assets/media/sleeping-lamp.mp4", thumb: "assets/videos/video19_thumbnail.jpg" },
       { title: "Bar", type: "mp4", src: "assets/media/bar.mp4", thumb: "assets/media/bar-cover.jpg" },
       { title: "Cooking", type: "mp4", src: "assets/media/kitchen-1.mp4", thumb: "assets/media/kitchen-1-cover.jpg" },
       { title: "Portrait 1", type: "mp4", src: "assets/media/my-ha-1.mp4", thumb: "assets/media/my-ha-1-cover.jpg" },
-      { title: "Sushi prep", type: "mp4", src: "assets/media/sushi-steps.mp4", thumb: "assets/media/sushi-steps-cover.jpg" },
+      { title: "Sushi prep", type: "mp4", src: "assets/media/sushi-steps.mp4", thumb: "assets/media/sushi-steps-cover.jpg?v=2" },
       { title: "Portrait 2", type: "mp4", src: "assets/media/my-ha-2.mp4", thumb: "assets/media/my-ha-2-cover.jpg" },
       { title: "Sushi 2", type: "mp4", src: "assets/media/sushi-2.mp4", thumb: "assets/media/sushi-2-cover.jpg" }
     ]
