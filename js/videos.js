@@ -50,7 +50,7 @@ window.SECTIONS = [
 
 // Contact details. Replace the placeholders, the page shows whatever is here.
 window.CONTACT = {
-  email: "your-email@example.com",          // TODO: real email
+  email: "dqtruongg@gmail.com",
   instagram: "https://instagram.com/",      // TODO: Instagram link
-  youtube: "https://youtube.com/"           // TODO: YouTube channel link
+  youtube: "https://www.youtube.com/@manhtruongg"
 };
