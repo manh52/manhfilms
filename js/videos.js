@@ -8,7 +8,7 @@ window.SECTIONS = [
       { title: "Pre-wedding | Switzerland", type: "yt", id: "rL3EXlisszk", thumb: "assets/videos/video38_thumbnail.jpg" },
       { title: "Commercial review", type: "yt", id: "lY62NZUMIjY", thumb: "assets/videos/video37_thumbnail.jpg" },
       { title: "Creative YouTube content", type: "yt", id: "MNG8SO95Y4g" },
-      { title: "A day in Melbourne", type: "mp4", src: "assets/media/melbourne.mp4", thumb: "assets/media/melbourne-cover.jpg" }
+      { title: "Lauterbrunnen", type: "drive", id: "1fX5a16tEKMf3S-q8EZn7P-QyB_koJWCU", thumb: "assets/videos/video15_thumbnail.jpg" }
     ]
   },
   {
