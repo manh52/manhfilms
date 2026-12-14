@@ -51,6 +51,6 @@ window.SECTIONS = [
 // Contact details. Replace the placeholders, the page shows whatever is here.
 window.CONTACT = {
   email: "dqtruongg@gmail.com",
-  instagram: "https://instagram.com/",      // TODO: Instagram link
+  instagram: "https://www.instagram.com/manhfilms_/",
   youtube: "https://www.youtube.com/@manhtruongg"
 };
