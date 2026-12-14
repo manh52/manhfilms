@@ -30,10 +30,29 @@
     f.removeAttribute("role"); f.removeAttribute("tabindex");
     f.innerHTML = `<iframe src="${esc(embed(v))}" title="${esc(v.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   };
-  work.addEventListener("click", e => { const f = e.target.closest(".frame[role=button]"); if (f) play(f); });
+  // Vertical shorts open in a large lightbox; wide videos play in place.
+  const modal = document.getElementById("modal"), player = document.getElementById("player");
+  let opener = null;
+  const openBox = f => {
+    const v = S[f.dataset.s].videos[f.dataset.v];
+    opener = f;
+    player.innerHTML = `<iframe src="${esc(embed(v))}" title="${esc(v.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    modal.hidden = false; document.body.style.overflow = "hidden";
+    document.getElementById("close").focus();
+  };
+  const closeBox = () => {
+    modal.hidden = true; player.innerHTML = ""; document.body.style.overflow = "";
+    if (opener) opener.focus();
+  };
+  document.getElementById("close").addEventListener("click", closeBox);
+  modal.addEventListener("click", e => { if (e.target === modal) closeBox(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeBox(); });
+  const activate = f => f.closest(".four") ? openBox(f) : play(f);
+
+  work.addEventListener("click", e => { const f = e.target.closest(".frame[role=button]"); if (f) activate(f); });
   work.addEventListener("keydown", e => {
     const f = e.target.closest(".frame[role=button]");
-    if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); play(f); }
+    if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); activate(f); }
   });
 
   // Until the old Carrd images are copied into assets/, load them from the Carrd site.
