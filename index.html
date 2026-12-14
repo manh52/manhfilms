@@ -10,107 +10,33 @@
 <meta property="og:image" content="https://i.ytimg.com/vi/rL3EXlisszk/maxresdefault.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<canvas id="warp" aria-hidden="true"></canvas>
 
-<header class="nav">
-  <a class="brand" href="#top">Andy Manh</a>
-  <nav>
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact" class="pill">Contact</a>
-  </nav>
-</header>
+<main class="page">
+  <header class="intro">
+    <p class="kicker rv" data-rv="right">Videographer | Content creator</p>
+    <div class="avatar rv" data-rv="zoom" style="--d:.12s"><img src="assets/images/image02.jpg" alt="Andy Manh"></div>
+    <h1 class="rv" data-rv="left" style="--d:.12s">ANDY MANH</h1>
+    <p class="quote rv" data-rv="right">" I'm a videographer passionate about storytelling, turning ideas into creative, artistic films.<br>
+      I also run a YouTube channel to share personal perspectives and emotions in cinematic ways. "</p>
+    <a class="seework rv" data-rv="right" href="#work">SEE MY WORK</a>
+  </header>
 
-<section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true">
-    <!-- Slideshow of stills, shown until assets/hero.mp4 exists and plays -->
-    <div class="slides">
-      <img src="https://i.ytimg.com/vi/rL3EXlisszk/maxresdefault.jpg" alt="">
-      <img src="https://i.ytimg.com/vi/xMfEhZIr9hY/maxresdefault.jpg" alt="">
-      <img src="https://i.ytimg.com/vi/uPcRsBFfoNg/maxresdefault.jpg" alt="">
-      <img src="https://i.ytimg.com/vi/hmNVZBi4yrw/maxresdefault.jpg" alt="">
-    </div>
-    <!-- Background reel: put a short (10-20s, muted, under ~8 MB) MP4 at assets/hero.mp4 -->
-    <video id="heroVideo" muted autoplay loop playsinline preload="auto">
-      <source src="assets/hero.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="hero-in">
-    <p class="kicker rv" data-rv="right">Videographer · Content creator</p>
-    <h1 class="rv" data-rv="right" style="--d:.1s">Andy<br>Manh</h1>
-    <p class="lede rv" data-rv="left" style="--d:.25s">I'm a videographer passionate about storytelling, turning ideas into creative, artistic films. I also run a YouTube channel sharing personal perspectives and emotions in cinematic ways.</p>
-    <div class="cta rv" data-rv="up" style="--d:.4s">
-      <a href="#work" class="btn">See my work</a>
-      <button class="btn ghost" data-play="rL3EXlisszk">Play showreel</button>
-    </div>
-  </div>
-</section>
+  <div id="work"></div>
 
-<section class="work" id="work">
-  <div class="wrap">
-    <div class="work-head">
-      <h2 class="rv" data-rv="right">Selected work</h2>
-      <div class="filters rv" data-rv="left" style="--d:.12s" role="tablist" id="filters"></div>
-    </div>
-    <div class="grid" id="grid"></div>
-  </div>
-</section>
+  <section class="contact" id="contact">
+    <h2 class="rv" data-rv="right">CONTACT</h2>
+    <p class="cap rv" data-rv="right">Let's make a film together</p>
+    <ul class="icons" id="icons"></ul>
+    <p class="mail rv" data-rv="up"><a id="mail" href="#"></a></p>
+  </section>
 
-<section class="about" id="about">
-  <div class="wrap about-in">
-    <div class="pf rv" data-rv="zoom"><img src="assets/images/image02.jpg" alt="Andy Manh" class="portrait"></div>
-    <div>
-      <h2 class="rv" data-rv="right">Stories, filmed with feeling</h2>
-      <p class="rv" data-rv="left" style="--d:.12s">From pre-wedding sessions in the Swiss Alps and on Lake Como to weddings in Berlin and Prague, I film couples, brands and everyday moments with a cinematic eye.</p>
-      <p class="rv" data-rv="left" style="--d:.2s">On YouTube I share personal, slice-of-life films: small routines told as short cinematic stories.</p>
-      <ul class="services stagger">
-        <li>Wedding &amp; pre-wedding films</li>
-        <li>Commercials for restaurants &amp; brands</li>
-        <li>Short-form vertical content</li>
-        <li>Creative YouTube content</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="wrap contact-in">
-    <div>
-      <h2 class="rv" data-rv="right">Let's make a film together</h2>
-      <p>Tell me about your wedding, brand or idea. I'll reply within a couple of days.</p>
-      <ul class="links stagger" id="links"></ul>
-    </div>
-    <form id="form" class="form rv" data-rv="up" style="--d:.15s">
-      <label>Name<input name="name" required autocomplete="name"></label>
-      <label>Email<input name="email" type="email" required autocomplete="email"></label>
-      <label>Project type
-        <select name="type">
-          <option>Wedding / pre-wedding</option>
-          <option>Commercial</option>
-          <option>Short-form content</option>
-          <option>Other</option>
-        </select>
-      </label>
-      <label>Date &amp; location<input name="when" placeholder="e.g. June 2027, Lake Como"></label>
-      <label>Message<textarea name="msg" rows="4" required></textarea></label>
-      <button class="btn" type="submit">Send message</button>
-      <p class="note" id="formNote" hidden></p>
-    </form>
-  </div>
-</section>
-
-<footer class="foot">
-  <span>© <span id="yr"></span> Andy Manh</span>
-  <a href="#top">Back to top ↑</a>
-</footer>
-
-<div class="modal" id="modal" hidden>
-  <button class="close" id="close" aria-label="Close">×</button>
-  <div class="player" id="player"></div>
-</div>
+  <footer class="foot">© <span id="yr"></span> Andy Manh</footer>
+</main>
 
 <script src="js/videos.js"></script>
 <script src="js/main.js"></script>

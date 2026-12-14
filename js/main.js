@@ -1,116 +1,103 @@
 {
-  const V = window.VIDEOS, C = window.CONTACT;
+  const S = window.SECTIONS, C = window.CONTACT;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const CATS = [["all", "All"], ["wedding", "Wedding"], ["commercial", "Commercial"], ["shorts", "Shorts"], ["youtube", "YouTube"], ["personal", "Personal"]];
   const thumb = v => v.thumb || `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`;
   const embed = v => v.type === "yt"
     ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
     : `https://drive.google.com/file/d/${v.id}/preview`;
-  const isV = v => v.cat === "shorts";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const grid = document.getElementById("grid"), filters = document.getElementById("filters");
-  let cur = "all";
-  try { const h = location.hash.slice(1); if (CATS.some(c => c[0] === h)) cur = h; } catch (e) {}
+  // ---- sections ----
+  const work = document.getElementById("work");
+  work.innerHTML = S.map((s, si) => `
+    <section class="sec">
+      <h2 class="rv" data-rv="right">${esc(s.title)}</h2>
+      <div class="grid ${s.layout === "four" ? "four" : ""}">
+        ${s.videos.map((v, vi) => `
+          <div class="item rv" data-rv="up" style="--d:${(vi % (s.layout === "four" ? 4 : 2)) * 0.1}s">
+            <div class="frame" role="button" tabindex="0" data-s="${si}" data-v="${vi}" aria-label="Play ${esc(v.title)}">
+              <img src="${esc(thumb(v))}" alt="${esc(v.title)}" loading="lazy">
+            </div>
+            <p class="cap">${esc(v.title)}</p>
+          </div>`).join("")}
+      </div>
+    </section>`).join("");
 
-  filters.innerHTML = CATS.filter(([k]) => k === "all" || V.some(v => v.cat === k))
-    .map(([k, l]) => `<button role="tab" data-cat="${k}" aria-selected="${k === cur}">${l}</button>`).join("");
-
-  function render() {
-    const list = cur === "all" ? V : V.filter(v => v.cat === cur);
-    grid.className = "grid" + (cur === "shorts" ? " vert" : "");
-    let n = 0;
-    grid.innerHTML = list.map(v => {
-      const i = V.indexOf(v);
-      const cls = "card" + (isV(v) && cur === "shorts" ? " v" : "") + (v.featured && cur === "all" ? " feat" : "");
-      const d = (n++ % 6) * 0.08;
-      return `<button class="${cls} rv" data-rv="up" style="--d:${d}s" data-i="${i}" aria-label="Play ${esc(v.title)}">
-        <div class="th"><img src="${esc(thumb(v))}" alt="" loading="lazy" data-fb><div class="play"><span></span></div></div>
-        <div class="meta"><span class="t">${esc(v.title)}</span><span class="c">${esc(v.cat)}</span></div></button>`;
-    }).join("");
-  }
-  render();
-
-  filters.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    cur = b.dataset.cat;
-    filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
-    render(); revealCards();
+  // Play in place, like the Carrd page: the thumbnail is swapped for the player.
+  const play = f => {
+    const v = S[f.dataset.s].videos[f.dataset.v];
+    f.closest(".item").classList.add("playing");
+    f.removeAttribute("role"); f.removeAttribute("tabindex");
+    f.innerHTML = `<iframe src="${esc(embed(v))}" title="${esc(v.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  };
+  work.addEventListener("click", e => { const f = e.target.closest(".frame[role=button]"); if (f) play(f); });
+  work.addEventListener("keydown", e => {
+    const f = e.target.closest(".frame[role=button]");
+    if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); play(f); }
   });
-
-  // modal player
-  const modal = document.getElementById("modal"), player = document.getElementById("player");
-  let last = null;
-  function open(v) {
-    last = document.activeElement;
-    player.className = "player" + (isV(v) ? " v" : "");
-    player.innerHTML = `<iframe src="${esc(embed(v))}" title="${esc(v.title)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-    modal.hidden = false; document.body.style.overflow = "hidden";
-    document.getElementById("close").focus();
-  }
-  function close() {
-    modal.hidden = true; player.innerHTML = ""; document.body.style.overflow = "";
-    if (last) last.focus();
-  }
-  grid.addEventListener("click", e => { const c = e.target.closest(".card"); if (c) open(V[+c.dataset.i]); });
-  document.querySelectorAll("[data-play]").forEach(b => b.addEventListener("click", () => open(V.find(v => v.id === b.dataset.play))));
-  document.getElementById("close").addEventListener("click", close);
-  modal.addEventListener("click", e => { if (e.target === modal) close(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) close(); });
-
-  // contact links
-  document.getElementById("links").innerHTML = [
-    [`mailto:${C.email}`, C.email],
-    [C.instagram, "Instagram"],
-    [C.youtube, "YouTube"]
-  ].map(([h, t]) => `<li><a href="${esc(h)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")
-    + (C.location ? `<li style="font-weight:500">${esc(C.location)}</li>` : "");
-
-  // contact form: opens the visitor's email app with the message filled in.
-  // To receive messages without an email app, point the form at Formspree/Netlify Forms later.
-  const form = document.getElementById("form"), note = document.getElementById("formNote");
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const d = new FormData(form);
-    const body = `Name: ${d.get("name")}\nEmail: ${d.get("email")}\nProject: ${d.get("type")}\nDate & location: ${d.get("when")}\n\n${d.get("msg")}`;
-    location.href = `mailto:${C.email}?subject=${encodeURIComponent("Project enquiry: " + d.get("type"))}&body=${encodeURIComponent(body)}`;
-    note.hidden = false;
-    note.textContent = `Your email app should open now. If it doesn't, write to ${C.email}.`;
-  });
-
-  // nav background after scrolling past the top
-  const nav = document.querySelector(".nav");
-  const onScroll = () => nav.classList.toggle("solid", scrollY > 60);
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
   // Until the old Carrd images are copied into assets/, load them from the Carrd site.
-  const fb = img => img.addEventListener("error", () => {
+  document.querySelectorAll("img").forEach(img => img.addEventListener("error", () => {
     const p = img.getAttribute("src");
     if (p && p.startsWith("assets/")) img.src = "https://manhfilms.carrd.co/" + p;
-  }, { once: true });
-  document.querySelectorAll("img").forEach(fb);
-  new MutationObserver(() => grid.querySelectorAll("img[data-fb]").forEach(i => { i.removeAttribute("data-fb"); fb(i); }))
-    .observe(grid, { childList: true });
-  grid.querySelectorAll("img[data-fb]").forEach(i => { i.removeAttribute("data-fb"); fb(i); });
+  }, { once: true }));
 
-  // scroll reveal (like Carrd's onvisible effects). Elements show once, when 10% is on screen.
+  // ---- contact ----
+  const ICON = {
+    mail: '<path d="M3 6h18v12H3z" fill="none" stroke="#fff" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="#fff" stroke-width="2"/>',
+    ig: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3"/>',
+    yt: '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/>'
+  };
+  const icons = document.getElementById("icons");
+  icons.innerHTML = [["mail", `mailto:${C.email}`, "Email"], ["ig", C.instagram, "Instagram"], ["yt", C.youtube, "YouTube"]]
+    .map(([k, h, l], i) => `<li style="--i:${i}"><a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${l}"><svg viewBox="0 0 24 24">${ICON[k]}</svg></a></li>`).join("");
+  const mail = document.getElementById("mail");
+  mail.href = `mailto:${C.email}`; mail.textContent = C.email;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // ---- scroll reveal ----
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { threshold: 0.1, rootMargin: "0px 0px -5% 0px" }) : null;
-  const reveal = els => els.forEach(el => io ? io.observe(el) : el.classList.add("in"));
-  document.querySelectorAll(".stagger").forEach(u => [...u.children].forEach((li, i) => li.style.setProperty("--i", i)));
-  reveal(document.querySelectorAll(".rv,.stagger"));
-  window.revealCards = () => reveal(grid.querySelectorAll(".card"));
-  revealCards();
+  }), { threshold: 0.15 }) : null;
+  document.querySelectorAll(".rv,.icons").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 
-  // hero: crossfade stills; switch to the MP4 reel once it actually plays
-  const slides = [...document.querySelectorAll(".slides img")];
-  let si = 0; slides[0].classList.add("on");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const timer = still ? 0 : setInterval(() => {
-    slides[si].classList.remove("on"); si = (si + 1) % slides.length; slides[si].classList.add("on");
-  }, 6000);
-  const hv = document.getElementById("heroVideo");
-  hv.addEventListener("playing", () => { hv.classList.add("on"); clearInterval(timer); });
-
-  document.getElementById("yr").textContent = new Date().getFullYear();
+  // ---- warp background: white streaks flying out from the centre ----
+  const cv = document.getElementById("warp"), ctx = cv.getContext("2d");
+  const N = 90;
+  let W = 0, H = 0, R = 0, dpr = 1;
+  const size = () => {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; R = Math.hypot(W, H) / 2;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const spawn = (s, anywhere) => {
+    s.a = Math.random() * Math.PI * 2;
+    s.d = R * (anywhere ? Math.random() : 0.04 + Math.random() * 0.12);
+    s.k = 0.9 + Math.random() * 0.9;   // speed factor
+    return s;
+  };
+  size(); addEventListener("resize", size);
+  const stars = Array.from({ length: N }, () => spawn({}, true));
+  let last = performance.now();
+  const draw = now => {
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.lineCap = "round";
+    const cx = W / 2, cy = H / 2;
+    for (const s of stars) {
+      const v = (s.d + R * 0.06) * 1.6 * s.k;      // accelerates as it moves out
+      s.d += v * dt;
+      if (s.d > R * 1.05) spawn(s, false);
+      const len = Math.min(v * 0.06, 40);
+      const c = Math.cos(s.a), n = Math.sin(s.a);
+      ctx.globalAlpha = Math.min(1, s.d / (R * 0.35));
+      ctx.beginPath();
+      ctx.moveTo(cx + c * s.d, cy + n * s.d);
+      ctx.lineTo(cx + c * (s.d + len), cy + n * (s.d + len));
+      ctx.stroke();
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
 }
