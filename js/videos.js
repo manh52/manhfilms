@@ -43,11 +43,9 @@ window.SECTIONS = [
   {
     title: "Personal projects | Instagram", layout: "two", videos: [
       { title: "A day in Melbourne", type: "mp4", src: "assets/media/melbourne.mp4", thumb: "assets/media/melbourne-cover.jpg" },
-      { title: "Reading", type: "mp4", src: "assets/media/reading.mp4", thumb: "assets/media/reading.jpg" },
-      { title: "Hangout", type: "mp4", src: "assets/media/hangout.mp4", thumb: "assets/media/hangout.jpg" },
+      { title: "Reading", type: "mp4", src: "assets/media/reading.mp4", thumb: "assets/videos/video33_thumbnail.jpg" },
       { title: "Breathe", type: "drive", id: "1zssolVYhyQp4D8GPUgR8I-N5GwMvu9fz", thumb: "assets/videos/video01_thumbnail.jpg" },
-      { title: "Lauterbrunnen", type: "drive", id: "1fX5a16tEKMf3S-q8EZn7P-QyB_koJWCU", thumb: "assets/videos/video15_thumbnail.jpg" },
-      { title: "Why not start filming", type: "drive", id: "1H011SEV6NoyJtQvouiZlfY-xrZ5lGnWA", thumb: "assets/videos/video33_thumbnail.jpg" }
+      { title: "Lauterbrunnen", type: "drive", id: "1fX5a16tEKMf3S-q8EZn7P-QyB_koJWCU", thumb: "assets/videos/video15_thumbnail.jpg" }
     ]
   }
 ];

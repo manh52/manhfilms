@@ -3,7 +3,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const thumb = v => v.thumb || `https://i.ytimg.com/vi/${v.id}/maxresdefault.jpg`;
   const embed = v => v.type === "yt"
-    ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`
+    ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`
     : `https://drive.google.com/file/d/${v.id}/preview`;
   // MP4s play in the browser's own clean player; YouTube/Drive use their embeds.
   const playerHTML = v => v.type === "mp4"
@@ -28,19 +28,51 @@
     </section>`).join("");
 
   // Play in place, like the Carrd page: the thumbnail is swapped for the player.
+  // After a video ends (or another one starts) the tile goes back to its thumbnail.
+  const thumbHTML = v => `<img src="${esc(thumb(v))}" alt="${esc(v.title)}">`;
+  let current = null;
+  const reset = f => {
+    if (!f || !f.isConnected) return;
+    const v = S[f.dataset.s].videos[f.dataset.v];
+    f.closest(".item").classList.remove("playing");
+    f.setAttribute("role", "button"); f.setAttribute("tabindex", "0");
+    f.innerHTML = thumbHTML(v);
+    fixImg(f.querySelector("img"));
+    if (current === f) current = null;
+  };
   const play = f => {
+    if (current && current !== f) reset(current);
     const v = S[f.dataset.s].videos[f.dataset.v];
     f.closest(".item").classList.add("playing");
     f.removeAttribute("role"); f.removeAttribute("tabindex");
     f.innerHTML = playerHTML(v);
+    current = f;
+    watchEnd(f.firstElementChild, () => reset(f));
   };
+  // MP4: the "ended" event. YouTube: its player reports state 0 (ended) by postMessage.
+  // Google Drive gives no signal, so those reset when another video starts.
+  const watchEnd = (el, done) => {
+    if (el.tagName === "VIDEO") { el.addEventListener("ended", done, { once: true }); return; }
+    if (!/youtube/.test(el.src)) return;
+    el.addEventListener("load", () => el.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1 }), "*"));
+    el._done = done;
+  };
+  addEventListener("message", e => {
+    if (!/youtube/.test(e.origin)) return;
+    let d; try { d = JSON.parse(e.data); } catch (err) { return; }
+    const st = d.info && d.info.playerState;
+    if (st !== 0) return;
+    document.querySelectorAll("iframe").forEach(f => { if (f.contentWindow === e.source && f._done) f._done(); });
+  });
   // Vertical shorts open in a large lightbox; wide videos play in place.
   const modal = document.getElementById("modal"), player = document.getElementById("player");
   let opener = null;
   const openBox = f => {
     const v = S[f.dataset.s].videos[f.dataset.v];
     opener = f;
+    if (current) reset(current);
     player.innerHTML = playerHTML(v);
+    watchEnd(player.firstElementChild, closeBox);
     modal.hidden = false; document.body.style.overflow = "hidden";
     document.getElementById("close").focus();
   };
@@ -65,10 +97,11 @@
     const p = img.getAttribute("src");
     if (p && p.startsWith("assets/")) img.src = "https://manhfilms.carrd.co/" + p;
   };
-  document.querySelectorAll("img").forEach(img => {
+  function fixImg(img) {
     if (img.complete && img.naturalWidth === 0) toCarrd(img);
     else img.addEventListener("error", () => toCarrd(img), { once: true });
-  });
+  }
+  document.querySelectorAll("img").forEach(fixImg);
 
   // ---- contact ----
   const ICON = {
