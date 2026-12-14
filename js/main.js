@@ -49,10 +49,22 @@
     yt: '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/>'
   };
   const icons = document.getElementById("icons");
-  icons.innerHTML = [["mail", `mailto:${C.email}`, "Email"], ["ig", C.instagram, "Instagram"], ["yt", C.youtube, "YouTube"]]
-    .map(([k, h, l], i) => `<li style="--i:${i}"><a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${l}"><svg viewBox="0 0 24 24">${ICON[k]}</svg></a></li>`).join("");
-  const mail = document.getElementById("mail");
-  mail.href = `mailto:${C.email}`; mail.textContent = C.email;
+  // Email icon shows the address (with Copy); Instagram and YouTube open in a new tab.
+  icons.innerHTML =
+    `<li style="--i:0"><button type="button" id="mailBtn" aria-label="Show email" aria-expanded="false"><svg viewBox="0 0 24 24">${ICON.mail}</svg></button></li>` +
+    [["ig", C.instagram, "Instagram"], ["yt", C.youtube, "YouTube"]]
+      .map(([k, h, l], i) => `<li style="--i:${i + 1}"><a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${l}"><svg viewBox="0 0 24 24">${ICON[k]}</svg></a></li>`).join("");
+  const bubble = document.getElementById("bubble"), mailLink = document.getElementById("mailLink"), copy = document.getElementById("copy");
+  mailLink.href = `mailto:${C.email}`; mailLink.textContent = C.email;
+  document.getElementById("mailBtn").addEventListener("click", e => {
+    bubble.hidden = !bubble.hidden;
+    e.currentTarget.setAttribute("aria-expanded", !bubble.hidden);
+  });
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(C.email); copy.textContent = "Copied"; }
+    catch (err) { copy.textContent = "Select"; getSelection().selectAllChildren(mailLink); }
+    setTimeout(() => (copy.textContent = "Copy"), 1800);
+  });
   document.getElementById("yr").textContent = new Date().getFullYear();
 
   // ---- scroll reveal ----

@@ -47,11 +47,16 @@ h2{font-size:clamp(36px,6.2vw,63px);font-weight:600;line-height:.9;text-transfor
 .icons{list-style:none;padding:0;margin:44px 0 0;display:flex;justify-content:center;gap:28px}
 .icons li{opacity:0;transform:translateX(2rem);transition:opacity .75s ease,transform .75s ease;transition-delay:calc(var(--i)*.125s)}
 .icons.in li{opacity:1;transform:none}
-.icons a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#d65454;box-shadow:0 0 0 7px #fafafa;transition:transform .25s}
-.icons a:hover{transform:translateY(-16%)}
 .icons svg{width:55%;height:55%;fill:#fff}
-.mail{margin:44px 0 0;font-size:17px;letter-spacing:.12em}
-.mail a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
+.icons button{all:unset;cursor:pointer}
+.icons a,.icons button{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#d65454;box-shadow:0 0 0 7px #fafafa;transition:transform .25s}
+.icons a:hover,.icons button:hover{transform:translateY(-16%)}
+.icons button:focus-visible{outline:2px solid #fff;outline-offset:10px}
+.bubble{display:inline-flex;align-items:center;gap:14px;margin:36px auto 0;padding:12px 14px 12px 20px;border:1px solid rgba(255,255,255,.6);border-radius:99px;font-size:17px;letter-spacing:.08em;animation:pop .3s ease}
+.bubble[hidden]{display:none}
+.bubble a{text-decoration:none}
+.bubble button{font:600 13px "Josefin Sans",sans-serif;letter-spacing:.15em;text-transform:uppercase;background:#fff;color:#000;border:0;border-radius:99px;padding:8px 14px;cursor:pointer}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
 .foot{margin-top:100px;font-size:13px;letter-spacing:.2em;opacity:.6}
 
 /* scroll reveal, matching Carrd's fade-right / fade-left / fade-up / zoom-in */
